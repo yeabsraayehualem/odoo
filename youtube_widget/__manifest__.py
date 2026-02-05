@@ -1,6 +1,6 @@
 {
-    "name":"Youtube WIdget",
-    "summery":"Youtube WIdget",
+    "name":"Youtube Widget",
+    "summery":"Youtube Widget",
     "description":"Youtube video linkes preview widget directly in odoo form view.",
     "depends":["base"],
     "author":"Yoraki (Yeab A)",
