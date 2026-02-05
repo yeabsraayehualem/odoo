@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="fly_learning.YoutubeFrame">
+        <div t-if="embedUrl" class="ratio ratio-16x9 mb-3 shadow-sm rounded">
+            <iframe class="rounded" t-att-src="embedUrl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe>
+        </div>
+        <div t-else="" class="text-muted">
+            <span t-if="props.record.data[props.name]">Invalid YouTube URL</span>
+        </div>
+
+        <div t-if="!props.readonly" class="mt-2">
+            <button t-if="!state.editing" class="btn btn-secondary btn-sm" t-on-click="() => this.state.editing = true">
+                <i class="fa fa-pencil me-1"/>
+Change Video Link
+            </button>
+            <div t-if="state.editing" class="p-2 border rounded bg-light">
+                <label class="form-label small text-muted">YouTube URL</label>
+                <div class="input-group">
+                    <input type="text" class="form-control form-control-sm" t-att-value="props.record.data[props.name]" t-on-change="onUpdate" placeholder="https://www.youtube.com/watch?v=..."/>
+                    <button class="btn btn-primary btn-sm" t-on-click="() => this.state.editing = false">Done</button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
